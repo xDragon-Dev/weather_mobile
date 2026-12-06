@@ -9,14 +9,14 @@ fn App() -> impl IntoView {
         let value = count.with(|v| v + 1);
         set_count.update(|v| *v = value);
     };
-    let double = move || count.get() * 2;
+    let double_count = move || count.get() * 2;
 
     view! {
         <button on:click=increate>"Click me"</button>
         <p>"Simple count: " {count}</p>
         <ProgressBar value=count max=50 />
-        <p>"Double count: " {double}</p>
-        <ProgressBar value=double />
+        <p>"Double count: " {double_count}</p>
+        <ProgressBar value=double_count />
 
     }
 }
